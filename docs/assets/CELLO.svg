@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="688" height="688" viewBox="-62 -42 1376 1376" role="img" aria-labelledby="title description">
+  <title id="title">CELLO</title>
+  <desc id="description">A cello in black outline with a central atom joined to three neighbors along the right contour, above the CELLO wordmark.</desc>
+  <g id="emblem" fill="#000">
+    <g id="pegbox">
+      <path d="M602 316V145C602 129 588 120 588 94C588 60 613 34 646 34C674 34 697 53 697 80C697 101 682 118 661 118C645 118 633 107 633 94C633 80 649 77 655 89C659 97 669 93 669 82C669 71 659 62 646 62C628 62 617 76 617 94C617 121 649 132 649 151V316Z"/>
+      <path stroke="#000" stroke-width="16" d="M557 162H624M625 174H695"/>
+      <circle cx="557" cy="162" r="23"/>
+      <circle cx="695" cy="174" r="23"/>
+    </g>
+    <g id="body" stroke="#000" fill="none">
+      <path stroke-width="31" stroke-linecap="round" d="M625 969V1016"/>
+      <path stroke-width="27" d="M779 377C741 337 689 317 624 317C491 317 413 402 438 506C467 513 483 541 483 575C483 618 454 657 419 663C391 706 377 744 377 781C377 894 473 964 617 964C706 964 767 939 814 896C879 834 895 735 816 648"/>
+    </g>
+    <path id="sound-hole" d="M547 590C536 590 530 606 530 638V675H541V684H530C528 754 506 787 476 787C457 787 446 775 446 759C446 748 454 739 465 739C475 739 483 747 483 757C483 764 479 769 472 772C493 782 508 757 509 684H498V675H509C512 608 522 579 548 579C560 579 567 587 567 597C567 605 561 611 554 611C547 611 542 605 542 599C542 595 544 592 547 590Z"/>
+    <g id="atomic-neighborhood">
+      <path d="M779 377L618 638L816 648M618 638L814 896" stroke="#000" stroke-width="16" fill="none"/>
+      <circle cx="618" cy="638" r="39"/>
+      <circle cx="779" cy="377" r="38"/>
+      <circle cx="816" cy="648" r="38"/>
+      <circle cx="814" cy="896" r="39"/>
+    </g>
+  </g>
+  <g id="wordmark" fill="#000" transform="translate(0 42)">
+    <path id="C" d="M355 1083L333 1104C321 1090 308 1083 290 1083C260 1083 239 1105 239 1134C239 1163 260 1185 290 1185C309 1185 322 1177 335 1161L357 1182C341 1203 318 1215 289 1215C241 1215 206 1180 206 1134C206 1088 241 1053 289 1053C317 1053 340 1064 355 1083Z"/>
+    <path id="E" d="M405 1057H521V1087H439V1118H506V1147H439V1181H524V1211H405Z"/>
+    <path id="LL" d="M582 1057H616V1181H689V1211H582ZM741 1057H775V1181H849V1211H741Z"/>
+    <circle id="O" cx="964" cy="1134" r="67" stroke="#000" stroke-width="33" fill="none"/>
+  </g>
+</svg>

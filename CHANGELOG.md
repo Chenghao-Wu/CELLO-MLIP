@@ -4,6 +4,7 @@
 
 - Licence changed from MIT to Apache License, Version 2.0.
 - Released model renamed CELLO-Mezzo-OAM (same weights; file `CELLO-Mezzo-OAM.pt`).
+- README: CELLO logo (`docs/assets/CELLO.svg`, with a dark-theme variant) and Matbench Discovery figures.
 
 ## 0.1.0 (2026-12-22)
 

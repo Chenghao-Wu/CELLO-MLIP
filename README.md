@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/CELLO-dark.svg">
+    <img src="docs/assets/CELLO.svg" alt="CELLO logo" width="220">
+  </picture>
+</p>
+
 # CELLO-MLIP
 
 **CELLO** (Compact Equivariant Learning with Local Operators) is a family of machine-learning interatomic potentials
@@ -5,6 +12,20 @@ built for speed at a given accuracy. This package provides the model code, an [A
 calculator, Triton GPU kernels for inference, a native GPU molecular-dynamics driver and the released weights.
 
 Released model: **CELLO-Mezzo-OAM**, a universal potential with 277k parameters for 89 elements.
+
+<p align="center">
+  <img src="docs/assets/matbench_cps_params.png" alt="Matbench Discovery CPS against parameter count" width="49%">
+  <img src="docs/assets/matbench_md_accuracy_speed.png" alt="Matbench Discovery MD accuracy against MD wall time" width="49%">
+</p>
+
+The figures compare CELLO-Mezzo-OAM with other models on Matbench Discovery.
+- **Left:** combined performance score (CPS) against parameter count. The dashed line is the best CPS at that size or
+  smaller.
+- **Right:** MD accuracy (the combined MD score, CMDS, without its speed term) against the wall time of the MD
+  benchmark. Grey lines join points of equal CMDS. The dotted red line is the CMDS of CELLO-Mezzo-OAM, 0.820. The
+  dashed line is the best accuracy reached at that wall time or less.
+- **Data:** the other models are the leaderboard entries at commit `1f254947`, with wall times measured on their own
+  hardware. The CELLO-Mezzo-OAM results are self-evaluated ([below](#matbench-discovery-self-evaluated)).
 
 ## Installation
 
