@@ -7,7 +7,7 @@ pass (cello.kernels.compact). This is the fast path for large systems; for therm
 and other ensembles use ASE dynamics with cello.CELLOCalculator.
 
 Limits: orthorhombic periodic cells, at least three cell-list cells per direction (box lengths
->= 3 (r_graph + skin), 19.5 A for CELLO-Mezzo), energy and forces only (no stress).
+>= 3 (r_graph + skin), 19.5 A for CELLO-Mezzo-OAM), energy and forces only (no stress).
 
 Units: positions A, velocities A/fs, time step fs, energies eV, masses amu.
 """
@@ -84,7 +84,7 @@ class NativeMD:
     atoms (if set) or Maxwell-Boltzmann at `temperature` K (seeded, zero total momentum).
     run(steps) advances the system; get_atoms() returns an ASE copy with positions and velocities."""
 
-    def __init__(self, atoms, model="CELLO-Mezzo", device="cuda", dtype=torch.float32, timestep=1.0,
+    def __init__(self, atoms, model="CELLO-Mezzo-OAM", device="cuda", dtype=torch.float32, timestep=1.0,
                  temperature=None, seed=0, backend="auto", skin=0.5):
         from ase import units
 

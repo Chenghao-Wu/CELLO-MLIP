@@ -9,13 +9,13 @@ from cello import CELLOCalculator
 
 
 def test_model_file(model64):
-    assert model64.meta["name"] == "CELLO-Mezzo"
+    assert model64.meta["name"] == "CELLO-Mezzo-OAM"
     assert sum(p.numel() for p in model64.parameters()) == 276_897
 
 
 @pytest.mark.parametrize("dtype, tol", [("float64", 1e-9), ("float32", 2e-4)])
 def test_reference_values(structures, reference, dtype, tol):
-    calc = CELLOCalculator("CELLO-Mezzo", device="cpu", dtype=dtype, backend="autograd")
+    calc = CELLOCalculator("CELLO-Mezzo-OAM", device="cpu", dtype=dtype, backend="autograd")
     for ref in reference["structures"]:
         atoms = by_name(structures, ref["name"])
         atoms.calc = calc
@@ -26,7 +26,7 @@ def test_reference_values(structures, reference, dtype, tol):
 
 
 def test_fused_torch_backend(structures, reference):
-    calc = CELLOCalculator("CELLO-Mezzo", device="cpu", dtype="float64", backend="torch")
+    calc = CELLOCalculator("CELLO-Mezzo-OAM", device="cpu", dtype="float64", backend="torch")
     for ref in reference["structures"]:
         atoms = by_name(structures, ref["name"])
         atoms.calc = calc

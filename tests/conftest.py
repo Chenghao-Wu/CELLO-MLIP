@@ -25,7 +25,7 @@ def rotation(seed, reflect=False):
 
 @pytest.fixture(scope="session")
 def model64():
-    return cello.load("CELLO-Mezzo", "cpu", torch.float64)
+    return cello.load("CELLO-Mezzo-OAM", "cpu", torch.float64)
 
 
 @pytest.fixture(scope="session")

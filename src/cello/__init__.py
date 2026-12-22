@@ -1,7 +1,7 @@
 """CELLO: Compact Equivariant Learning with Local Operators, machine-learning interatomic potentials.
 
     from cello import CELLOCalculator
-    atoms.calc = CELLOCalculator("CELLO-Mezzo")
+    atoms.calc = CELLOCalculator("CELLO-Mezzo-OAM")
 """
 
 from .calculator import CELLOCalculator, load, save

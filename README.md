@@ -4,7 +4,7 @@
 built for speed at a given accuracy. This package provides the model code, an [ASE](https://wiki.fysik.dtu.dk/ase/)
 calculator, Triton GPU kernels for inference, a native GPU molecular-dynamics driver and the released weights.
 
-Released model: **CELLO-Mezzo**, a universal potential with 277k parameters for 89 elements.
+Released model: **CELLO-Mezzo-OAM**, a universal potential with 277k parameters for 89 elements.
 
 ## Installation
 
@@ -25,7 +25,7 @@ from ase.build import bulk
 from cello import CELLOCalculator
 
 atoms = bulk("Si", "diamond", a=5.43, cubic=True)
-atoms.calc = CELLOCalculator("CELLO-Mezzo")   # CUDA if available, else CPU
+atoms.calc = CELLOCalculator("CELLO-Mezzo-OAM")   # CUDA if available, else CPU
 print(atoms.get_potential_energy())           # eV
 print(atoms.get_forces())                     # eV/A
 print(atoms.get_stress())                     # eV/A^3, ASE convention (tension positive)
@@ -45,7 +45,7 @@ More in [`examples/`](examples): relaxation, MD with ASE (Langevin NVT) and the 
 ### Calculator options
 
 ```python
-CELLOCalculator(model="CELLO-Mezzo", device=None, dtype="float32", backend="auto")
+CELLOCalculator(model="CELLO-Mezzo-OAM", device=None, dtype="float32", backend="auto")
 ```
 
 | option | values |
@@ -71,7 +71,7 @@ from cello.md import NativeMD
 
 torch.backends.cuda.matmul.allow_tf32 = True  # optional: TF32 in the dense layers
 atoms = bulk("Si", "diamond", a=5.431, cubic=True).repeat((29, 29, 29))  # 195,112 atoms
-md = NativeMD(atoms, "CELLO-Mezzo", device="cuda", timestep=1.0, temperature=300, seed=0)
+md = NativeMD(atoms, "CELLO-Mezzo-OAM", device="cuda", timestep=1.0, temperature=300, seed=0)
 md.run(1000)
 print(md.temperature, md.potential_energy + md.kinetic_energy)
 final = md.get_atoms()
@@ -80,7 +80,7 @@ final = md.get_atoms()
 It needs an orthorhombic periodic cell with box lengths of at least 3 x (6.0 + 0.5) = 19.5 A. Use ASE dynamics with
 the calculator for other ensembles, thermostats and barostats.
 
-## CELLO-Mezzo
+## CELLO-Mezzo-OAM
 
 | | |
 |---|---|
@@ -88,9 +88,7 @@ the calculator for other ensembles, thermostats and barostats.
 | elements | 89: H to Pu, without Po, At, Rn, Fr, Ra |
 | architecture | two equivariant layers: density moments with 24 / 12 / 6 channels at l = 0 / 1 / 2, quadratic (Gram) and low-rank cubic invariants (projection ranks 4 / 2), a second layer of 4 message channels with l <= 3; readout MLP 256 wide |
 | radial range | element-pair cut-offs of 4.0-6.0 A (a pair uses the larger of its two element radii), ZBL repulsion at short range |
-| training, stage 1 | OMat24 + sAlex + MPtrj (112.9M structures), 30 epochs |
-| training, stage 2 | MPtrj + sAlex, 15 epochs, learning rate / 10, reference energies refitted |
-| weights | exponential moving average (0.999) of the stage-2 checkpoint with the best MPtrj + sAlex validation |
+| weights | exponential moving average (0.999) of the checkpoint with the best MPtrj + sAlex validation |
 | energy scale | PBE / PBE+U total energies as in MPtrj (raw: apply the Materials Project 2020 corrections yourself for phase diagrams) |
 
 Validation on held-out MPtrj + sAlex structures: energy MAE 19.4 meV/atom, force MAE 65.2 meV/A.
@@ -100,7 +98,7 @@ Validation on held-out MPtrj + sAlex structures: energy MAE 19.4 meV/atom, force
 Evaluated with the benchmark's own code (janosh/matbench-discovery at commit `1f254947`) on one seed. **These results
 are not on the official leaderboard.** Comparisons use the leaderboard entries at the same commit.
 
-| | CELLO-Mezzo | ILMlip-S-OAM-mpa | DPA-4.1C-Air-OAM |
+| | CELLO-Mezzo-OAM | ILMlip-S-OAM-mpa | DPA-4.1C-Air-OAM |
 |---|---|---|---|
 | parameters | **0.28M** | 0.30M | 0.43M |
 | CPS (combined performance score) | **0.769** | 0.740 | 0.751 |
@@ -115,8 +113,6 @@ are not on the official leaderboard.** Comparisons use the leaderboard entries a
 - MD benchmark (DynaMat v1.0, 8 systems, 20 ps NVT): vdos 6.16 %, adf 1.21 %, rdf 2.42 %, pressure W1 0.329 GPa,
   789 s total rollout time on one RTX 4090 D in float32 with the Triton kernels. The speed term depends on hardware.
   This is the highest CMDS among the 58 entries of the snapshot.
-- CPS is held back by kappa_SRME: like ILMlip S, CELLO-Mezzo underestimates lattice thermal conductivity on
-  average (SRD -0.36).
 
 ### Speed
 
@@ -128,9 +124,6 @@ atom-steps per second:
 | Cu (fcc) | 3.5 | 7.9 | 7.7 |
 | Si (diamond) | 3.8 | 8.8 | 8.5 |
 | MgO (rock salt) | 3.2 | 6.1 | 6.0 |
-
-At 1e5 atoms and above this is about the speed of DPA-4.1C-Air in LAMMPS-Kokkos on the same GPU (within 12 %).
-Below about 1e4 atoms a fixed cost of about 2 ms per step (Python driver, kernel launches) dominates.
 
 ## Testing
 
@@ -149,7 +142,7 @@ A paper describing CELLO is in preparation. Until then, please cite this reposit
 
 ## License
 
-Apache License, Version 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), for the code and the CELLO-Mezzo weights. The weights were trained on
+Apache License, Version 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), for the code and the CELLO-Mezzo-OAM weights. The weights were trained on
 [OMat24 and sAlex](https://huggingface.co/datasets/facebook/OMAT24) (Meta FAIR, CC BY 4.0) and
 [MPtrj](https://figshare.com/articles/dataset/Materials_Project_Trjectory_MPtrj_Dataset/23713842) (Deng et al.,
 CC BY 4.0); please acknowledge these datasets when you use the model.

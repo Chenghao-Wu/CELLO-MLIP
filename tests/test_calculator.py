@@ -14,7 +14,7 @@ def calc(model64):
 
 
 def test_available_models():
-    assert cello.available_models() == ["CELLO-Mezzo"]
+    assert cello.available_models() == ["CELLO-Mezzo-OAM"]
 
 
 def test_molecule_equals_large_box(calc):

@@ -9,7 +9,7 @@ from ase.md.velocitydistribution import MaxwellBoltzmannDistribution, Stationary
 from cello import CELLOCalculator
 
 atoms = bulk("Si", "diamond", a=5.43, cubic=True).repeat((3, 3, 3))
-atoms.calc = CELLOCalculator("CELLO-Mezzo")
+atoms.calc = CELLOCalculator("CELLO-Mezzo-OAM")
 MaxwellBoltzmannDistribution(atoms, temperature_K=2000)
 Stationary(atoms)
 dyn = Langevin(atoms, timestep=1.0 * units.fs, temperature_K=2000, friction=0.01 / units.fs)

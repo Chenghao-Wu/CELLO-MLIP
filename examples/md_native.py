@@ -10,7 +10,7 @@ from cello.md import NativeMD
 torch.backends.cuda.matmul.allow_tf32 = True
 for reps in (11, 23):  # 10,648 and 97,336 atoms
     atoms = bulk("Si", "diamond", a=5.431, cubic=True).repeat((reps, reps, reps))
-    md = NativeMD(atoms, "CELLO-Mezzo", device="cuda", timestep=1.0, temperature=300, seed=0)
+    md = NativeMD(atoms, "CELLO-Mezzo-OAM", device="cuda", timestep=1.0, temperature=300, seed=0)
     md.run(50)  # warm-up (kernel compilation)
     e0 = md.potential_energy + md.kinetic_energy
     torch.cuda.synchronize()

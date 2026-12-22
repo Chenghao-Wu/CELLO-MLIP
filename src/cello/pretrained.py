@@ -5,9 +5,9 @@ from importlib import resources
 from pathlib import Path
 
 MODELS = {
-    "CELLO-Mezzo": {
-        "file": "CELLO-Mezzo.pt",
-        "sha256": "09cfd7840155a705e412d2f3e12016fbc3bfcd9282cbda61ae2fa739adbeff67",
+    "CELLO-Mezzo-OAM": {
+        "file": "CELLO-Mezzo-OAM.pt",
+        "sha256": "e965860f7736c6d5376aecc799046b55fa12fe72e90c19e0b5dc3e6d34abde49",
         "parameters": 276_897,
         "description": "277k-parameter universal potential for 89 elements (H to Pu without Po, At, Rn, Fr, Ra), "
                        "trained on OMat24 + sAlex + MPtrj and fine-tuned on MPtrj + sAlex; PBE / PBE+U energies "

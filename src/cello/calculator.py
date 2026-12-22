@@ -28,7 +28,7 @@ def _dtype(dtype):
     return getattr(torch, dtype) if isinstance(dtype, str) else dtype
 
 
-def load(model="CELLO-Mezzo", device="cpu", dtype=torch.float32):
+def load(model="CELLO-Mezzo-OAM", device="cpu", dtype=torch.float32):
     """A CELLO model in evaluation mode: a released model by name (cello.available_models()) or a
     model file path. dtype: torch.float32 (default) or torch.float64; per-element reference energies
     stay in float64 either way."""
@@ -92,7 +92,7 @@ class CELLOCalculator(Calculator):
 
     implemented_properties = ["energy", "free_energy", "energies", "forces", "stress"]
 
-    def __init__(self, model="CELLO-Mezzo", device=None, dtype="float32", backend="auto", **kwargs):
+    def __init__(self, model="CELLO-Mezzo-OAM", device=None, dtype="float32", backend="auto", **kwargs):
         super().__init__(**kwargs)
         if device is None:
             device = "cuda" if torch.cuda.is_available() else "cpu"

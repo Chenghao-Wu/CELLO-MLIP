@@ -12,7 +12,7 @@ pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUD
 
 
 def test_triton_matches_reference(structures, reference):
-    calc = CELLOCalculator("CELLO-Mezzo", device="cuda", dtype="float32", backend="triton")
+    calc = CELLOCalculator("CELLO-Mezzo-OAM", device="cuda", dtype="float32", backend="triton")
     for ref in reference["structures"]:
         atoms = by_name(structures, ref["name"])
         atoms.calc = calc
@@ -22,7 +22,7 @@ def test_triton_matches_reference(structures, reference):
 
 
 def test_auto_backend_is_triton():
-    assert CELLOCalculator("CELLO-Mezzo", device="cuda").backend == "triton"
+    assert CELLOCalculator("CELLO-Mezzo-OAM", device="cuda").backend == "triton"
 
 
 def test_native_md_triton():
@@ -30,10 +30,10 @@ def test_native_md_triton():
 
     atoms = bulk("MgO", "rocksalt", a=4.21, cubic=True).repeat((5, 5, 5))
     atoms.rattle(0.03, seed=2)
-    md = NativeMD(atoms, "CELLO-Mezzo", device="cuda", temperature=300, seed=1)
+    md = NativeMD(atoms, "CELLO-Mezzo-OAM", device="cuda", temperature=300, seed=1)
     assert md.backend == "triton"
     ref = atoms.copy()
-    ref.calc = CELLOCalculator("CELLO-Mezzo", device="cpu", dtype="float64")
+    ref.calc = CELLOCalculator("CELLO-Mezzo-OAM", device="cpu", dtype="float64")
     assert np.abs(md.forces.double().cpu().numpy() - ref.get_forces()).max() < 2e-3
     e0 = md.potential_energy + md.kinetic_energy
     md.run(100)
