@@ -1,0 +1,5 @@
+CELLO-MLIP
+Copyright 2026 Chenghao Wu
+
+This product includes the CELLO-Mezzo model weights, trained on the OMat24 and sAlex datasets
+(Meta FAIR, CC BY 4.0) and the MPtrj dataset (Deng et al., CC BY 4.0).

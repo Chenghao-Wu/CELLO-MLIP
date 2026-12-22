@@ -149,7 +149,7 @@ A paper describing CELLO is in preparation. Until then, please cite this reposit
 
 ## License
 
-MIT (see [LICENSE](LICENSE)), for the code and the CELLO-Mezzo weights. The weights were trained on
+Apache License, Version 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), for the code and the CELLO-Mezzo weights. The weights were trained on
 [OMat24 and sAlex](https://huggingface.co/datasets/facebook/OMAT24) (Meta FAIR, CC BY 4.0) and
 [MPtrj](https://figshare.com/articles/dataset/Materials_Project_Trjectory_MPtrj_Dataset/23713842) (Deng et al.,
 CC BY 4.0); please acknowledge these datasets when you use the model.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Licence changed from MIT to Apache License, Version 2.0.
+
 ## 0.1.0 (2026-12-22)
 
 First release.
