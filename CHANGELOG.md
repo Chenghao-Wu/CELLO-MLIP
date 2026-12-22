@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0 (2026-12-22)
+
+First release.
+
+- CELLO model code, ASE calculator (`cello.CELLOCalculator`) with autograd, fused PyTorch and Triton backends.
+- Native GPU MD driver (`cello.md.NativeMD`).
+- Released model: CELLO-Mezzo (276,897 parameters, 89 elements, OMat24 + sAlex + MPtrj, fine-tuned on MPtrj + sAlex).

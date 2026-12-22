@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cello-mlip"
+dynamic = ["version"]
+description = "CELLO: Compact Equivariant Learning with Local Operators, machine-learning interatomic potentials"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Chenghao Wu" }]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.24",
+    "ase>=3.23",
+    "vesin>=0.3",
+]
+keywords = ["machine learning", "interatomic potential", "molecular dynamics", "materials", "ase"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+gpu = ["triton>=3.0"]
+test = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/Chenghao-Wu/CELLO-MLIP"
+
+[tool.setuptools.dynamic]
+version = { attr = "cello.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cello = ["weights/*.pt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
